@@ -260,6 +260,7 @@ Each vendored skill keeps a copy of its upstream `LICENSE` (and `NOTICE` where a
 | `design/impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
 | `security/security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT |
 | `seo/seo-audit` | [seo-skills/seo-audit-skill](https://github.com/seo-skills/seo-audit-skill) | MIT |
+| `seo/seo`, `seo/seo-agentic`, `seo/seo-backlinks`, … `seo/seo-technical`, `seo/claude-seo-audit` (29 claude-seo skills) | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | MIT |
 | `image-tools/strip-image-metadata` | personal | — |
 
 Upstream updates are refreshed by `vendored-sources.txt` + `update-vendored.sh`:
@@ -272,8 +273,16 @@ git diff -- skills            # review the changes
 A scheduled GitHub Actions workflow (`.github/workflows/update-vendored.yml`) runs the same script weekly and opens a pull request with any upstream changes. To track a new upstream skill automatically, add a line to `vendored-sources.txt`:
 
 ```text
-<category>/<skill-name>|<upstream-repository>|<skill-folder-inside-repo>
+<category>/<skill-name>|<upstream-repository>|<skill-folder-inside-repo>|[extra repo files-or-folders]
 ```
+
+The optional fourth field copies extra upstream files or folders into the skill folder. The `seo` hub uses it to carry the claude-seo plugin runtime (`scripts/`, `agents/`, `data/`, `schema/`, `hooks/`, and the Python manifests) that its skills call through `${CLAUDE_PLUGIN_ROOT}`.
+
+Renaming a vendored skill is also manifest-driven: when the destination folder name differs from the upstream skill folder, `update-vendored.sh` writes the destination name into the `SKILL.md` frontmatter and updates references to the old name elsewhere in the same category. claude-seo's `seo-audit` is vendored as `seo/claude-seo-audit` so it does not collide with the SEOmator-based `seo/seo-audit` above.
+
+### The claude-seo suite
+
+`seo/seo` is the claude-seo hub. It orchestrates the other 28 vendored claude-seo skills and the bundled sub-agents, and it is the folder that carries the runtime, so install it when you want the suite to execute rather than just to read its guidance. The skills call `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"`; when the hub is installed as a skill, that resolves to the bundled `scripts/claude-seo` launcher. The launcher needs Python 3.11 through 3.14 and creates an isolated environment on `/seo setup` (the upstream plugin's setup command). The optional upstream `extensions/` are not vendored; the core suite already mirrors the Bing, DataForSEO, image-generation, PostHog, and Shopify extensions.
 
 ## Troubleshooting
 

@@ -1,6 +1,11 @@
 # Vendored skill sources.
-# Format: <destination-in-skills-dir>|<upstream-repository>|<skill-folder-inside-repo>
+# Format: <destination-in-skills-dir>|<upstream-repository>|<skill-folder-inside-repo>|[extra repo files-or-folders copied into the skill]
 # Run ./update-vendored.sh to refresh every listed skill from its upstream tip.
+#
+# When the destination folder name differs from the upstream skill folder name,
+# update-vendored.sh renames the skill: it writes the destination name into the
+# SKILL.md frontmatter and updates references to the old name in the same
+# category. This keeps renamed vendored skills installable under their new name.
 
 # emilkowalski/skills (MIT)
 animation/animate|https://github.com/emilkowalski/skills|skills/animate
@@ -33,3 +38,38 @@ security/security-audit|https://github.com/cloudflare/security-audit-skill|skill
 
 # seo-skills/seo-audit-skill (MIT)
 seo/seo-audit|https://github.com/seo-skills/seo-audit-skill|skill
+
+# AgriciDaniel/claude-seo (MIT) — 29-skill plugin suite.
+# The `seo` hub carries the plugin runtime (scripts/agents/data/schema/hooks and
+# its Python manifests) so `${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo` resolves
+# when the hub is installed. Its `seo-audit` is renamed to `claude-seo-audit`
+# because this library already vendors a different `seo-audit` above.
+seo/seo|https://github.com/AgriciDaniel/claude-seo|skills/seo|scripts agents data schema hooks pyproject.toml requirements.txt uv.lock .claude-plugin/plugin.json
+seo/seo-agentic|https://github.com/AgriciDaniel/claude-seo|skills/seo-agentic
+seo/claude-seo-audit|https://github.com/AgriciDaniel/claude-seo|skills/seo-audit
+seo/seo-backlinks|https://github.com/AgriciDaniel/claude-seo|skills/seo-backlinks
+seo/seo-bing|https://github.com/AgriciDaniel/claude-seo|skills/seo-bing
+seo/seo-cluster|https://github.com/AgriciDaniel/claude-seo|skills/seo-cluster
+seo/seo-competitor-pages|https://github.com/AgriciDaniel/claude-seo|skills/seo-competitor-pages
+seo/seo-content|https://github.com/AgriciDaniel/claude-seo|skills/seo-content
+seo/seo-content-brief|https://github.com/AgriciDaniel/claude-seo|skills/seo-content-brief
+seo/seo-dataforseo|https://github.com/AgriciDaniel/claude-seo|skills/seo-dataforseo
+seo/seo-drift|https://github.com/AgriciDaniel/claude-seo|skills/seo-drift
+seo/seo-ecommerce|https://github.com/AgriciDaniel/claude-seo|skills/seo-ecommerce
+seo/seo-flow|https://github.com/AgriciDaniel/claude-seo|skills/seo-flow
+seo/seo-geo|https://github.com/AgriciDaniel/claude-seo|skills/seo-geo
+seo/seo-google|https://github.com/AgriciDaniel/claude-seo|skills/seo-google
+seo/seo-hreflang|https://github.com/AgriciDaniel/claude-seo|skills/seo-hreflang
+seo/seo-image-gen|https://github.com/AgriciDaniel/claude-seo|skills/seo-image-gen
+seo/seo-images|https://github.com/AgriciDaniel/claude-seo|skills/seo-images
+seo/seo-local|https://github.com/AgriciDaniel/claude-seo|skills/seo-local
+seo/seo-maps|https://github.com/AgriciDaniel/claude-seo|skills/seo-maps
+seo/seo-page|https://github.com/AgriciDaniel/claude-seo|skills/seo-page
+seo/seo-plan|https://github.com/AgriciDaniel/claude-seo|skills/seo-plan
+seo/seo-posthog|https://github.com/AgriciDaniel/claude-seo|skills/seo-posthog
+seo/seo-programmatic|https://github.com/AgriciDaniel/claude-seo|skills/seo-programmatic
+seo/seo-schema|https://github.com/AgriciDaniel/claude-seo|skills/seo-schema
+seo/seo-shopify|https://github.com/AgriciDaniel/claude-seo|skills/seo-shopify
+seo/seo-sitemap|https://github.com/AgriciDaniel/claude-seo|skills/seo-sitemap
+seo/seo-sxo|https://github.com/AgriciDaniel/claude-seo|skills/seo-sxo
+seo/seo-technical|https://github.com/AgriciDaniel/claude-seo|skills/seo-technical
